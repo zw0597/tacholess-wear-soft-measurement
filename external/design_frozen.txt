@@ -1,0 +1,18 @@
+Mon Nov  9 04:47:12 UTC 2026
+d888a7f300a7df4c1a4a6ca836e6b78f7c07fa96b4b1a9e027d53e1c9c7535af  nasa_mill.py
+Design frozen before first run: two members (time view without/with W), grid R{1,2,3} x {id,sqrt} x h{2,3,4,6,8}, nested LOCO, causal isotonic; baselines ridge, GBDT, time-only; fractions 0.4/0.6/0.8/1.0
+Bug fix before any result: NaN in raw signals/features replaced by 0
+Mon Nov  9 04:48:18 UTC 2026
+f95ebb948d60618df9ceaa4d4473347b7b1118adc1d80cc64c445209014f3f36  nasa_mill.py
+Data cleaning before any valid result: records with |signal|>100 dropped (case 2 run 1 corrupted)
+Mon Nov  9 04:50:08 UTC 2026
+24903de1d8da82d09173850a634986ac88e9477f2b4e06cd4ea5b812e1a47d1d  nasa_mill.py
+v2 (post hoc, after v1 external results): W member also gets usage clock log/sqrt (PHM: cut index; NASA: cumulative cutting time)
+Mon Nov  9 05:15:36 UTC 2026
+0eb3a4c279989e4fb70dafd1f6941d138c484df1a5caa3a2ee31234dc1ef2aae  nasa_mill.py
+ee29b786259230333352bc93fded96a433cae8daed4ef7c814d57e607541e7c4  code/exp_v2.py
+Decision rule fixed before v2 results: adopt v2 only if its mean RMSE averaged over the four fractions is lower than v1 on BOTH PHM 2010 and NASA; otherwise keep v1 and report v2 as an ablation.
+Mon Nov  9 05:15:49 UTC 2026
+Hybrid variant (post hoc): usage prior ridge(alpha=1) on t, sqrt t, log(1+t), conditions + PLS residual correction (tf=id, h in 1..6). Rule: adopt only if mean RMSE over four fractions improves over v1 on BOTH PHM 2010 and NASA.
+Mon Nov  9 12:00:04 UTC 2026
+dbbd2d672baf9f74aa2b7a0830ec166ffba0869fc9f45211997372fc80047993  nasa_hybrid.py
