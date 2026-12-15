@@ -1,7 +1,4 @@
-# Tacholess Angle-Domain Soft Measurement of Tool Wear for Unseen Tools With Scarce Labels
-
-Code, extracted features, all predictions and the record of the frozen design for the paper of the same title (submitted to *IEEE Transactions on Instrumentation and Measurement*).
-License: MIT (code). The PHM 2010, NASA milling and University of Ottawa bearing data are not redistributed; obtain them from their providers.
+# Code and results: Tacholess Angle-Domain Soft Measurement of Tool Wear
 
 All paths are relative to this folder; no absolute paths are used.
 
@@ -29,3 +26,10 @@ Tested with Python 3.11, NumPy 2.x, SciPy 1.17, scikit-learn 1.9, PyTorch 2.x (o
 `design_frozen.txt` lists the SHA-256 hashes of the evaluation scripts at the time each design decision was recorded.
 - `code/exp_v2.py` and `external/nasa_hybrid.py` are released byte-identical to their recorded versions (hashes `ee29b786…` and `dbbd2d67…`); `exp_v2.py` therefore still writes to `res/` in the working directory.
 - `external/nasa_mill.py` is the final evaluation script. Its data path (`MAT = ...`) was changed from a machine-specific absolute path to a relative path for release, so its hash differs from the recorded ones.
+
+## Added in the 2026-12-15 revision
+- `external/ottawa_compare.py` – three established tacholess estimators (frame-wise spectrogram peak, frame-wise multi-order, fixed-band demodulation) and a fixed-time spectrum rescaled by the tacholess mean speed, on the Ottawa records → `res_ott_compare.json`, `ott_compare.npz`
+- `external/ott_classify_compare.py` – bearing-condition accuracy for the compared grids → `res_ott_cond_compare.json`
+- `external/prop1_check.py` – check of Proposition 1 (Monte Carlo, measured SNR on PHM 2010, Ottawa jitter) → `res_prop1.json`; `code/fig_prop1.py` draws the figure
+- `code/uncertainty_stats.py` – block-bootstrap (PHM 2010) and case-bootstrap (NASA) intervals, within-tool inner/test correlations → `results/uncertainty_stats.json`
+- `code/tables_rev.py` – writes `tab_cmp.tex`, `supp_cmp_records.tex`, `supp_boot.tex`
